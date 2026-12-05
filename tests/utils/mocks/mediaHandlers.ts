@@ -21,10 +21,20 @@ export const mediaHandlers: Record<string, IPCHandler> = {
       void emitPlaylistLeader(id, url, groupId, 50);
       return groupId;
     }
+    const isTrimTest = url.startsWith('https://youtu.be/trim-test?');
     void emit<MediaAddPayload>('media_add', {
       groupId,
       total: 1,
-      item: { id, url, title: 'Test Video', audioCodecs: ['aac'], formats: sampleFormats, filesize: 123, isLeader: true },
+      item: {
+        id,
+        url: isTrimTest ? 'https://www.youtube.com/watch?v=trim-test' : url,
+        title: 'Test Video',
+        audioCodecs: ['aac'],
+        formats: sampleFormats,
+        filesize: 123,
+        duration: isTrimTest ? 120 : undefined,
+        isLeader: true,
+      },
     });
     return 'test-group';
   },

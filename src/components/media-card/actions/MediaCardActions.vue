@@ -1,5 +1,5 @@
 <template>
-  <aside class="flex flex-col justify-between gap-2 h-full">
+  <aside class="flex h-full flex-col justify-between gap-0.5">
     <media-card-action-item
         @click="removeItem"
         :label="t('media.card.actions.remove')"
@@ -37,6 +37,13 @@
         :icon="ArrowDownTrayIcon"
     />
     <media-card-action-item
+        :disabled="!canTrim"
+        @click="emit('trim')"
+        :label="t('media.card.trim.title')"
+        :icon="ScissorsIcon"
+        aria-haspopup="dialog"
+    />
+    <media-card-action-item
         :disabled="!canSetPreferences"
         :to="{ name: 'preferences.quality', params: { groupId: group.id } }"
         :label="t('media.card.actions.preferences')"
@@ -60,6 +67,7 @@ import {
   XCircleIcon,
   PauseIcon,
   PlayIcon,
+  ScissorsIcon,
 } from '@heroicons/vue/24/solid';
 import MediaCardActionItem from './MediaCardActionItem.vue';
 import { computed, PropType } from 'vue';
@@ -73,17 +81,19 @@ const { openUrl } = useOpener();
 
 const emit = defineEmits<{
   (e: 'download'): void;
+  (e: 'trim'): void;
   (e: 'pause'): void;
   (e: 'resume'): void;
   (e: 'remove'): void;
   (e: 'retry'): void;
 }>();
 
-const { group } = defineProps({
+const { group, canTrim } = defineProps({
   group: {
     type: Object as PropType<Group>,
     required: true,
   },
+  canTrim: Boolean,
 });
 
 const stateStore = useMediaStateStore();

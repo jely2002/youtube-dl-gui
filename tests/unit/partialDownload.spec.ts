@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  appendTrimTimestamps,
   buildDownloadSectionsValues,
   createDefaultSection,
   normalizeTimestampInput,
@@ -8,6 +9,13 @@ import {
 } from '../../src/helpers/partialDownload';
 
 describe('partial download helpers', () => {
+  it('adds Windows-safe timestamps before the filename extension', () => {
+    expect(appendTrimTimestamps('%(title).200s.%(ext)s', { start: '00:01:00', end: '00:04:45' }))
+      .toBe('%(title).200s-01-00-04-45.%(ext)s');
+    expect(appendTrimTimestamps('clip.mp4', { start: '00:59:30', end: '01:01:05' }))
+      .toBe('clip-00-59-30-01-01-05.mp4');
+  });
+
   it('normalizes flexible time formats to HH:MM:SS', () => {
     expect(normalizeTimestampInput('90')).toBe('00:01:30');
     expect(normalizeTimestampInput('1:30')).toBe('00:01:30');

@@ -25,6 +25,13 @@ export function formatSecondsAsClock(totalSeconds: number): string {
     .join(':');
 }
 
+export function appendTrimTimestamps(template: string, section: Pick<Section, 'start' | 'end'>): string {
+  const { start, end } = section;
+  const omitHours = start.startsWith('00:') && end.startsWith('00:');
+  const range = (omitHours ? `${start.slice(3)}-${end.slice(3)}` : `${start}-${end}`).replaceAll(':', '-');
+  return template.replace(/(\.%\(ext\)s|\.[a-z\d]{1,8})?$/i, extension => `-${range}${extension}`);
+}
+
 export function normalizeTimestampInput(value: string): string | null {
   const trimmed = value.trim();
   if (!trimmed) return null;

@@ -12,25 +12,49 @@
         :is="activeStep"
         v-if="activeStep"
         v-bind="activeStepProps"
-    />
+    >
+      <template v-if="trimSection && trimDuration !== undefined" #trim>
+        {{ t('media.steps.configure.metadata.duration', { duration: trimDuration }) }}
+        <span
+          class="inline-flex shrink-0 whitespace-nowrap rounded-full bg-base-200 px-2 py-0.5 text-xs font-medium"
+          :title="t('media.card.trim.range', trimSection)"
+        >
+          {{ t('media.card.trim.badge') }}
+        </span>
+      </template>
+    </component>
     <div class="divider divider-horizontal"></div>
     <media-card-actions
         @download="downloadGroup"
+        @trim="trimOpen = true"
         @retry="retryGroup"
         @remove="removeGroup"
         @pause="pauseGroup"
         @resume="downloadGroup"
         :group="group"
+        :can-trim="canTrim"
+    />
+    <media-trim-dialog
+      v-if="trimOpen && canTrim && durationSeconds !== undefined"
+      :group-id="group.id"
+      :source-url="group.sourceUrl ?? group.url"
+      :duration-seconds="durationSeconds"
+      :section="trimSection"
+      @close="trimOpen = false"
+      @apply="applyTrim"
     />
   </article>
 </template>
 
 <script setup lang="ts">
-import { computed, ComputedRef, PropType } from 'vue';
+import { computed, ComputedRef, PropType, ref } from 'vue';
 import placeholderUrl from '../../assets/placeholder.png';
 import { MediaState, useMediaStateStore } from '../../stores/media/state';
 import { useMediaStore } from '../../stores/media/media';
 import { useMediaOptionsStore } from '../../stores/media/options';
+import { useSettingsStore } from '../../stores/settings';
+import { appendTrimTimestamps, toSeconds } from '../../helpers/partialDownload';
+import { formatDuration } from '../../composables/useDuration';
 import FetchStep from './steps/FetchStep.vue';
 import FetchListStep from './steps/FetchListStep.vue';
 import MediaConfigureStep from './steps/MediaConfigureStep.vue';
@@ -38,6 +62,7 @@ import MediaDownloadStep from './steps/MediaDownloadStep.vue';
 import MediaDoneStep from './steps/MediaDoneStep.vue';
 import MediaErrorStep from './steps/MediaErrorStep.vue';
 import MediaCardActions from './actions/MediaCardActions.vue';
+import MediaTrimDialog from './MediaTrimDialog.vue';
 import MediaDownloadListStep from './steps/MediaDownloadListStep.vue';
 import PlaylistSelectionStep from './steps/PlaylistSelectionStep.vue';
 import { useToastStore } from '../../stores/toast';
@@ -45,6 +70,7 @@ import { Group } from '../../tauri/types/group';
 import { useI18n } from 'vue-i18n';
 import MediaPausedStep from './steps/MediaPausedStep.vue';
 import MediaPausedListStep from './steps/MediaPausedListStep.vue';
+import { type Section, TrackType } from '../../tauri/types/media';
 
 const stepMap = {
   [MediaState.fetching]: FetchStep,
@@ -63,6 +89,7 @@ const stateStore = useMediaStateStore();
 const mediaStore = useMediaStore();
 const toastStore = useToastStore();
 const optionsStore = useMediaOptionsStore();
+const settingsStore = useSettingsStore();
 
 const { t } = useI18n();
 
@@ -78,6 +105,41 @@ const groupState: ComputedRef<MediaState | undefined> = computed(() => stateStor
 const activeStep = computed(() => stepMap[groupState.value ?? MediaState.fetching]);
 
 const activeStepProps = computed(() => ({ group }));
+const trimOpen = ref(false);
+const durationSeconds = computed(() => {
+  const duration = group.duration;
+  return duration !== undefined && Number.isFinite(duration) && duration >= 2 ? duration : undefined;
+});
+const canTrim = computed(() =>
+  groupState.value === MediaState.configure
+  && !group.isCombined
+  && durationSeconds.value !== undefined
+  && !!optionsStore.getOptions(group.id),
+);
+const trimSection = computed(() => optionsStore.getOverrides(group.id)?.output?.partialDownload?.section);
+const trimDuration = computed(() => {
+  const section = trimSection.value;
+  if (!section) return undefined;
+
+  const start = toSeconds(section.start);
+  const end = toSeconds(section.end);
+  return start !== null && end !== null && end > start ? formatDuration(end - start) : undefined;
+});
+
+function applyTrim(section: Section, includeTimestamps: boolean) {
+  trimOpen.value = false;
+  const options = optionsStore.getOptions(group.id);
+  if (!canTrim.value || !options) return;
+
+  const overrides = optionsStore.getOverrides(group.id);
+  const output = { ...overrides?.output, partialDownload: { section } };
+  if (includeTimestamps) {
+    const key = options.trackType === TrackType.audio ? 'audioFileNameTemplate' : 'fileNameTemplate';
+    output[key] = appendTrimTimestamps(output[key] ?? settingsStore.settings.output[key], section);
+  }
+  optionsStore.setOverrides(group.id, { ...overrides, output });
+  void mediaStore.downloadGroup(group.id, options);
+}
 
 const downloadGroup = (): void => {
   const options = optionsStore.getOptions(group.id);

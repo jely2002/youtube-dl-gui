@@ -29,8 +29,10 @@
         :track-type="selectedTrackType"
         class="flex gap-4 w-full col-start-1 col-end-3"
     />
-    <p class="flex items-center">
-      {{ t('media.steps.configure.metadata.duration', { duration: useDuration(group).value }) }}
+    <p class="flex flex-wrap items-center gap-x-2">
+      <slot name="trim">
+        {{ t('media.steps.configure.metadata.duration', { duration: useDuration(group).value }) }}
+      </slot>
     </p>
     <p v-if="!group.isCombined" class="gap-1 flex items-center">
       {{ t('media.steps.configure.metadata.size') }}

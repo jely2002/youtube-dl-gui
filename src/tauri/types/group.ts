@@ -8,6 +8,7 @@ export type Group = {
   isCombined: boolean;
   items: Record<string, MediaItem>;
   url: string;
+  sourceUrl?: string;
   title?: string;
   thumbnail?: string;
   description?: string;

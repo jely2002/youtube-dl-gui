@@ -211,6 +211,7 @@ export const useMediaStore = defineStore('media', () => {
       errored: 0,
       isCombined: false,
       url,
+      sourceUrl: url,
       audioCodecs: [],
       videoCodecs: [],
       audioTracks: [],

@@ -397,9 +397,14 @@ pub fn progress_category_for_track_type(track_type: &TrackType) -> ProgressCateg
 }
 
 fn parse_ffmpeg_progress_time_secs(line: &str) -> Option<f64> {
-  extract_latest_ffmpeg_progress_sample(line)
-    .and_then(|sample| extract_token_value(sample, "time="))
-    .and_then(parse_clock_to_secs)
+  let time = line.trim().strip_prefix("out_time=").or_else(|| {
+    extract_latest_ffmpeg_progress_sample(line)
+      .and_then(|sample| extract_token_value(sample, "time="))
+  })?;
+  if time.starts_with('-') {
+    return None;
+  }
+  parse_clock_to_secs(time).filter(|seconds| seconds.is_finite())
 }
 
 fn parse_ffmpeg_speed_factor(line: &str) -> Option<f64> {
@@ -409,11 +414,9 @@ fn parse_ffmpeg_speed_factor(line: &str) -> Option<f64> {
 }
 
 fn extract_latest_ffmpeg_progress_sample(line: &str) -> Option<&str> {
-  line
-    .split('\r')
-    .rev()
-    .map(str::trim)
-    .find(|sample| sample.contains("time=") && sample.contains("frame="))
+  line.split('\r').rev().map(str::trim).find(|sample| {
+    sample.contains("time=") && (sample.starts_with("frame=") || sample.starts_with("size="))
+  })
 }
 
 fn extract_token_value<'a>(line: &'a str, token: &str) -> Option<&'a str> {
@@ -473,6 +476,18 @@ mod tests {
       .is_some_and(|value| value > 48.0 && value < 49.0));
     assert_eq!(progress.eta_secs, Some(13));
     assert_eq!(progress.speed_bps, None);
+  }
+
+  #[test]
+  fn reads_ffmpeg_out_time_for_partial_downloads() {
+    let mut parser = YtdlpProgressParser::new("item", "group", ProgressCategory::Audio, Some(60.0));
+    assert!(parser.parse_line("out_time=-00:00:00.010000").is_empty());
+    let events = parser.parse_line("out_time=00:00:15.000000");
+    assert!(matches!(
+      events.as_slice(),
+      [ProgressEvent::StageChange(stage), ProgressEvent::Progress(progress)]
+        if stage.stage == ProgressStage::Downloading && progress.percentage == Some(25.0)
+    ));
   }
 
   #[test]
