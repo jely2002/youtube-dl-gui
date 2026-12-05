@@ -1,4 +1,4 @@
-use crate::models::download::{AudioFormat, FormatOptions, VideoContainer};
+use crate::models::download::{AudioFormat, FormatOptions, TranscodePolicy, VideoContainer};
 use crate::models::TrackType;
 use crate::state::config_models::OutputSettings;
 
@@ -209,6 +209,12 @@ fn audio_sort_fields(
   }
 
   sort.push_non_empty_prefixed("acodec", format_options.audio_encoding.as_deref());
+
+  // Without conversion the audio format setting doesn't describe the output, so it must not
+  // steer selection: as a sort limit, `aext:mp3` puts every m4a stream below webm.
+  if matches!(output_settings.audio.policy, TranscodePolicy::Never) {
+    return sort;
+  }
 
   match output_settings.audio.format {
     AudioFormat::M4a | AudioFormat::Aac => {

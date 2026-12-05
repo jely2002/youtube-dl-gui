@@ -189,6 +189,42 @@ fn audio_format_args_without_abr() {
 }
 
 #[test]
+fn audio_format_args_ignore_audio_format_when_keeping_original_streams() {
+  let mut settings = OutputSettings::default();
+  settings.audio.policy = TranscodePolicy::Never;
+
+  for format in [
+    AudioFormat::Mp3,
+    AudioFormat::M4a,
+    AudioFormat::Aac,
+    AudioFormat::Opus,
+    AudioFormat::Ogg,
+    AudioFormat::Flac,
+    AudioFormat::Wav,
+  ] {
+    settings.audio.format = format;
+
+    let args = build_format_args(&make_audio_format_options(None), &settings);
+    assert_eq!(args, vec!["-x", "-f", "ba/best", "-S", "lang"]);
+
+    let args = build_format_args(&make_audio_format_options(Some(128)), &settings);
+    assert_eq!(args, vec!["-x", "-f", "ba/best", "-S", "lang,abr~128"]);
+  }
+}
+
+#[test]
+fn audio_format_args_keep_explicit_choices_when_keeping_original_streams() {
+  let mut format_options = make_audio_format_options(Some(128));
+  format_options.audio_track = Some("lang:en|channels:6".into());
+  format_options.audio_encoding = Some("ec-3".into());
+  let mut settings = OutputSettings::default();
+  settings.audio.policy = TranscodePolicy::Never;
+
+  let args = build_format_args(&format_options, &settings);
+  assert_eq!(args[4], "lang:en,channels:6,abr~128,acodec:ec-3");
+}
+
+#[test]
 fn audio_format_args_with_abr() {
   let format_options = make_audio_format_options(Some(44));
   let settings = OutputSettings::default();
