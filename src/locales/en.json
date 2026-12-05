@@ -355,6 +355,19 @@
         "resume": "Resume download",
         "metadata": "Show metadata"
       },
+      "trim": {
+        "title": "Trim video",
+        "badge": "Trimmed",
+        "range": "{start} – {end}",
+        "hint": "Choose a range within {start} – {end} (HH:MM:SS).",
+        "fullRange": "Choose a shorter range to trim the video.",
+        "includeTimestamps": "Include timestamps in filename",
+        "useAsStart": "Start at {timestamp} from link",
+        "useAsEnd": "Stop at {timestamp} from link",
+        "downloading": "Downloading clip",
+        "apply": "Apply and download",
+        "cancel": "Cancel"
+      },
       "toasts": {
         "retry": "Retrying download.",
         "retryError": "Could not retry download."

@@ -11,7 +11,11 @@
         v-if="isIndeterminate"
         :id="`${group.id}-progress`"
     >
-      {{ t('media.steps.download.indeterminate', { status: indeterminateDisplay }) }}
+      {{ t('media.steps.download.indeterminate', {
+        status: $slots.trim && indeterminateStage === ProgressStage.initializing
+          ? t('media.card.trim.downloading')
+          : indeterminateDisplay,
+      }) }}
     </base-progress>
     <base-progress
         v-else
@@ -35,6 +39,9 @@
         {{ t('media.steps.download.metadata.speed', { speed: speedDisplay }) }}
       </p>
     </div>
+    <p v-if="$slots.trim" class="flex items-center gap-2 text-sm">
+      <slot name="trim" />
+    </p>
   </div>
 </template>
 
@@ -68,16 +75,15 @@ const isIndeterminate = computed(() => {
 });
 
 const statusLocalization: Record<string, string> = i18n.tm('media.steps.download.status');
-const indeterminateDisplay = computed(() => {
-  let stage = ProgressStage.initializing as ProgressStage;
-  if (progress.value?.stage) {
-    stage = progress.value.stage;
-  }
-  if (stage === ProgressStage.downloading && progress.value?.percentage == null) {
-    stage = ProgressStage.initializing;
-  }
-  return statusLocalization[stage] ?? capitalizeFirstLetter(stage);
+const indeterminateStage = computed(() => {
+  const stage = progress.value?.stage ?? ProgressStage.initializing;
+  return stage === ProgressStage.downloading && progress.value?.percentage == null
+    ? ProgressStage.initializing
+    : stage;
 });
+const indeterminateDisplay = computed(() =>
+  statusLocalization[indeterminateStage.value] ?? capitalizeFirstLetter(indeterminateStage.value),
+);
 
 const categoryLocalization: Record<string, string> = i18n.tm('media.steps.download.category');
 const categoryDisplay = computed(() => {

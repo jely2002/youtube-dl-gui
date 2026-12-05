@@ -133,6 +133,7 @@ fn push_common_output_flags(
   if let Some(value) = build_download_sections_arg(partial_download) {
     args.push("--download-sections".into());
     args.push(value);
+    args.extend(["--downloader-args".into(), "ffmpeg:-progress pipe:2".into()]);
   }
 
   if partial_download.is_some_and(|value| value.section.is_some()) {

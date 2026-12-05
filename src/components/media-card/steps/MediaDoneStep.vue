@@ -8,6 +8,9 @@
     >
       {{ t('media.steps.done.complete') }}
     </base-progress>
+    <p v-if="$slots.trim" class="flex items-center gap-2 text-sm">
+      <slot name="trim" />
+    </p>
     <p v-if="singleSkippedReason" class="text-sm">
       {{ singleSkippedReason }}
     </p>
