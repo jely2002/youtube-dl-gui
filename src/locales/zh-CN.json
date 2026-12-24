@@ -1,0 +1,1173 @@
+{
+  "common": {
+    "download": "下载",
+    "save": "保存",
+    "later": "稍后",
+    "load": "加载",
+    "install": "安装",
+    "percentage": "{percent}%",
+    "add": "添加",
+    "back": "返回",
+    "continue": "继续",
+    "retry": "重试",
+    "enable": "启用",
+    "pleaseWait": "请稍候…",
+    "loading": "加载中",
+    "emptySearch": "未找到结果。",
+    "parenthesis": "({content})",
+    "divide": "{left} / {right}",
+    "video": "视频",
+    "unknown": "未知",
+    "confirm": "确认",
+    "best": "最佳",
+    "resume": "继续",
+    "urlImport": {
+      "added": "链接已加入队列。 | 已将 {n} 个链接加入队列。",
+      "partial": "已将 {added} 个链接加入队列，跳过 {skipped} 个无效条目。",
+      "noneFound": "输入内容或文件中未找到有效链接。",
+      "readError": "无法读取该文件。"
+    }
+  },
+  "layout": {
+    "header": {
+      "placeholder": "输入视频/播放列表链接以加入队列",
+      "watchClipboardPlaceholder": "正在监听剪贴板：复制的链接会加入队列",
+      "actions": {
+        "more": "更多添加操作",
+        "watchClipboardStart": "监听剪贴板",
+        "watchClipboardStop": "停止监听剪贴板",
+        "importFile": "导入链接",
+        "inputFilters": "筛选条件"
+      },
+      "nav": {
+        "inputFilters": "筛选条件",
+        "settings": "应用设置"
+      }
+    },
+    "footer": {
+      "progress": {
+        "downloading": "正在下载队列 - 已完成 {done} / {total}。",
+        "completed": "下载完成 – 已下载 {n} 项。 | 下载完成 – 已下载 {n} 项。",
+        "ready": "准备就绪！队列中有 {n} 项。 | 准备就绪！队列中有 {n} 项。"
+      },
+      "nav": {
+        "downloadLocation": "下载位置",
+        "login": {
+          "screenReader": {
+            "on": "编辑登录信息（当前已登录）",
+            "off": "编辑登录信息（当前未登录）"
+          },
+          "tooltip": {
+            "on": "编辑登录信息",
+            "off": "登录"
+          }
+        },
+        "subtitles": {
+          "screenReader": {
+            "on": "编辑字幕（当前已启用）",
+            "off": "编辑字幕（当前已停用）"
+          },
+          "tooltip": "字幕"
+        }
+      },
+      "format": {
+        "trackSelect": {
+          "screenReader": "为所有视频选择轨道"
+        },
+        "formatSelect": {
+          "noFormats": "无可用格式",
+          "placeholder": "选择格式",
+          "screenReader": "为所有视频选择格式"
+        }
+      },
+      "queue": {
+        "empty": "清空队列",
+        "resume": "全部继续",
+        "pause": "全部暂停",
+        "clearSuccessful": "清除已完成项",
+        "clearErrored": "清除出错项",
+        "clearPending": "清除等待项",
+        "cancelDownloading": "取消下载",
+        "more": "更多队列操作"
+      }
+    }
+  },
+  "auth": {
+    "title": "身份验证",
+    "cookies": {
+      "legend": "Cookie",
+      "legendBadge": "推荐",
+      "legendLabel": "使用 Cookie 文件中的已登录会话，或从浏览器导入。",
+      "file": {
+        "label": "从 cookies.txt 文件加载 Cookie",
+        "hint": "要将 Cookie 导出为文件，{link}",
+        "hintLink": "请参阅指南。"
+      },
+      "browser": {
+        "label": "自动从浏览器加载 Cookie：",
+        "placeholder": "不从浏览器加载 Cookie",
+        "hint": "部分浏览器可能不支持加载 Cookie。请参阅{link}",
+        "hintLink": "兼容浏览器列表。"
+      }
+    },
+    "credentials": {
+      "title": "高级方式",
+      "description": "使用基本身份验证、Bearer 令牌、请求头、视频密码等方式。",
+      "labels": {
+        "username": "用户名",
+        "password": "密码",
+        "token": "令牌",
+        "headers": "请求头"
+      },
+      "basicAuth": {
+        "legend": "基本身份验证",
+        "legendLabel": "用于简单身份验证的网站。"
+      },
+      "videoPassword": {
+        "legend": "视频密码",
+        "legendLabel": "提供密码以访问受保护的视频。"
+      },
+      "bearerToken": {
+        "legend": "Bearer 令牌",
+        "legendLabel": "提供 Bearer 令牌以访问私有资源。"
+      },
+      "customHeaders": {
+        "legend": "自定义请求头",
+        "legendBadge": "高级",
+        "legendLabel": "每行一条：FIELD:VALUE",
+        "placeholder": "X-Api-Key:…"
+      }
+    },
+    "init": {
+      "title": "未启用凭据存储",
+      "description": "要使用高级身份验证方式，需要先启用凭据存储。",
+      "hint": "凭据存储使用系统密钥环，可能需要输入密码。",
+      "error": {
+        "title": "无法启用凭据存储",
+        "description": "启用凭据存储时发生错误，请重试。",
+        "hint": "错误：{error}",
+        "unknown": "未知错误"
+      },
+      "toasts": {
+        "error": "无法初始化凭据存储：{error}"
+      }
+    },
+    "toasts": {
+      "error": "无法保存身份验证设置。{error}",
+      "saved": "身份验证设置已保存！"
+    }
+  },
+  "media": {
+    "view": {
+      "tabs": {
+        "metadata": "元数据",
+        "logs": "日志"
+      },
+      "thumbnailAlt": "{title} 的缩略图",
+      "metadata": {
+        "uploader": "上传者：",
+        "extractor": "提取器：",
+        "link": "链接：",
+        "chapters": "章节",
+        "description": "简介"
+      },
+      "stats": {
+        "title": "视频统计",
+        "views": "播放量",
+        "likes": "点赞",
+        "dislikes": "点踩",
+        "comments": "评论",
+        "rating": "评分",
+        "duration": "时长"
+      },
+      "logs": {
+        "failure": "失败",
+        "errors": {
+          "count": "错误（{count}）",
+          "empty": "没有错误。"
+        },
+        "warnings": {
+          "count": "警告（{count}）",
+          "empty": "没有警告。"
+        },
+        "skipped": {
+          "count": "跳过项（{count}）",
+          "empty": "没有项目被筛选跳过。",
+          "items": "{count} 项 | {count} 项"
+        },
+        "all": {
+          "title": "全部日志",
+          "empty": "没有日志。"
+        },
+        "toasts": {
+          "reported": "错误已上报。",
+          "error": "无法上报错误。"
+        }
+      }
+    },
+    "preferences": {
+      "badges": {
+        "override": "覆盖"
+      },
+      "labels": {
+        "quality": "选择格式、编码和轨道偏好。",
+        "network": "配置代理、身份伪装、提取器设置和请求头。此下载将覆盖应用默认设置。",
+        "output": "配置封装格式、转换方式和文件名模板。此下载将覆盖应用默认设置。",
+        "subtitles": "为此次下载选择字幕。",
+        "headersOverride": "每行一条：FIELD:VALUE。此下载将替换全局请求头。"
+      },
+      "subtitles": {
+        "empty": "此次下载没有可用字幕。",
+        "languages": {
+          "legend": "可用语言",
+          "hint": "此项仅可下载这些字幕。",
+          "manual": "创作者提供",
+          "auto": "自动生成",
+          "noneManual": "未找到创作者提供的字幕。",
+          "noneAuto": "未找到自动生成字幕。"
+        }
+      },
+      "hints": {
+        "format": "选择视频或音频质量。质量越高，文件通常越大、耗时越长。",
+        "encodings": "选择首选编码。有助于提高播放兼容性或保留原始质量。",
+        "tracks": "可选语言或声道版本，如配音音轨。"
+      },
+      "tabs": {
+        "quality": "质量",
+        "subtitles": "字幕",
+        "network": "网络"
+      }
+    },
+    "steps": {
+      "fetch": {
+        "progress": "{percentage}% — {done} / {total}",
+        "progressLabel": "正在获取元数据…"
+      },
+      "configure": {
+        "format": {
+          "trackSelect": {
+            "screenReader": "选择要下载的轨道"
+          },
+          "formatSelect": {
+            "noFormats": "无可用格式",
+            "placeholder": "选择格式",
+            "screenReader": "选择轨道的格式"
+          }
+        },
+        "encodings": {
+          "audioSelect": {
+            "noFormats": "无可用音频编码",
+            "placeholder": "音频编码",
+            "screenReader": "选择音频编码"
+          },
+          "videoSelect": {
+            "noFormats": "无可用视频编码",
+            "placeholder": "视频编码",
+            "screenReader": "选择视频编码"
+          }
+        },
+        "tracks": {
+          "availableInResolutions": "可用于",
+          "unavailableForSelectedResolution": "所选分辨率下不可用",
+          "audioSelect": {
+            "noFormats": "无可用音轨",
+            "placeholder": "音轨",
+            "screenReader": "选择音轨"
+          },
+          "videoSelect": {
+            "noFormats": "无可用视频轨",
+            "placeholder": "视频轨",
+            "screenReader": "选择视频轨"
+          }
+        },
+        "metadata": {
+          "duration": "时长：{duration}",
+          "size": "大小：",
+          "sizeInfo": "将下载的数据量。\n非文件最终大小。",
+          "items": "项目：{amount} {details}",
+          "failedCount": "（{amount} 项失败）",
+          "skippedCount": "（{amount} 项已跳过）",
+          "failedAndSkippedCount": "（{failed} 项失败，{skipped} 项已跳过）"
+        },
+        "trackTypes": {
+          "both": "视频 + 音频",
+          "audio": "音频",
+          "video": "视频"
+        }
+      },
+      "download": {
+        "progress": "正在下载{category}… — {percentage}%",
+        "progressList": "正在下载… {percentage}% — {done} / {total}",
+        "indeterminate": "{status}…",
+        "category": {
+          "video": "视频",
+          "audio": "音频",
+          "subtitles": "字幕",
+          "thumbnail": "缩略图",
+          "metadata": "元数据",
+          "other": "其他"
+        },
+        "status": {
+          "initializing": "正在初始化",
+          "downloading": "正在下载",
+          "merging": "正在合并",
+          "remuxing": "正在重新封装",
+          "reencoding": "正在重新编码",
+          "finalizing": "正在清理"
+        },
+        "metadata": {
+          "eta": "预计剩余：{eta}",
+          "speed": "速度：{speed}"
+        }
+      },
+      "paused": {
+        "progress": "下载已暂停 — {percentage}%",
+        "progressList": "下载已暂停 — {percentage}% — {done} / {total}",
+        "indeterminate": "下载已暂停",
+        "metadata": {
+          "eta": "剩余时间：{eta}",
+          "etaItems": "剩余 {n} 项 | 剩余 {n} 项"
+        }
+      },
+      "done": {
+        "complete": "下载完成 — 100%",
+        "showFolder": "在文件夹中显示",
+        "open": "打开文件",
+        "openFirst": "打开第一个文件",
+        "undeterminedLocation": "无法确定此项的下载位置。"
+      },
+      "error": {
+        "errorPrefix": "错误 - {message}",
+        "report": "上报",
+        "showFull": "查看日志",
+        "signIn": "登录",
+        "filters": "编辑筛选条件"
+      }
+    },
+    "card": {
+      "actions": {
+        "remove": "移除",
+        "externalUrl": "打开来源链接",
+        "retry": "重试下载",
+        "download": "单独下载",
+        "preferences": "下载偏好设置",
+        "pause": "暂停下载",
+        "resume": "继续下载",
+        "metadata": "显示元数据"
+      },
+      "toasts": {
+        "retry": "正在重试下载。",
+        "retryError": "无法重试下载。"
+      }
+    }
+  },
+  "subtitles": {
+    "title": "字幕",
+    "defaults": {
+      "legend": "默认字幕设置",
+      "hint": "在视频有字幕时使用。"
+    },
+    "options": {
+      "enable": {
+        "legend": "字幕下载",
+        "legendLabel": "选择默认字幕设置。",
+        "label": "启用字幕",
+        "hint": "有可用字幕时下载。"
+      },
+      "autoGenerated": {
+        "label": "下载自动生成字幕",
+        "hint": "有自动生成字幕时一并下载。"
+      },
+      "format": {
+        "legend": "首选格式",
+        "legendLabel": "选择首选字幕格式。若该格式不可用，将使用次优格式。",
+        "label": "格式"
+      },
+      "embed": {
+        "label": "添加字幕轨：",
+        "hint": "将字幕嵌入视频文件，支持 mp4、mkv、webm 格式。"
+      },
+      "languages": {
+        "legend": "语言",
+        "legendLabel": "选择首选字幕语言。",
+        "downloadAll": "下载所有可用字幕。",
+        "search": "搜索语言",
+        "searchPlaceholder": "按语言名称搜索",
+        "noResult": "没有语言匹配“{query}”。",
+        "selected": "已选择：",
+        "none": "无",
+        "allSelected": "所有可用字幕"
+      }
+    },
+    "toasts": {
+      "saved": "字幕设置已保存！",
+      "error": "无法保存字幕设置。{error}"
+    },
+    "formats": {
+      "srt": "SubRip (.srt)",
+      "vtt": "WebVTT (.vtt)",
+      "ass": "Advanced SubStation Alpha (.ass)",
+      "ttml": "Timed Text Markup (.ttml)",
+      "json3": "JSON (.json)"
+    }
+  },
+  "location": {
+    "title": "下载位置",
+    "downloadDir": {
+      "label": "下载位置",
+      "hint": "点击输入框选择视频的下载位置。"
+    },
+    "directory": {
+      "legend": "整理方式",
+      "legendLabel": "选择下载文件在文件夹中的整理方式。",
+      "videoDir": {
+        "label": "下载位置：",
+        "hint": "下载视频时覆盖全局下载位置。"
+      },
+      "audioDir": {
+        "label": "下载位置：",
+        "hint": "下载音频时覆盖全局下载位置。"
+      },
+      "directoryPreset": {
+        "label": "下载整理依据：",
+        "exampleLabel": "示例输出：",
+        "options": {
+          "none": "不使用子文件夹",
+          "playlist": "播放列表",
+          "channel": "频道",
+          "channelPlaylist": "频道 → 播放列表",
+          "yearMonth": "年 / 月",
+          "artistAlbum": "艺术家 → 专辑",
+          "custom": "自定义"
+        },
+        "examples": {
+          "playlist": "我的播放列表/",
+          "channel": "我的频道/",
+          "channelPlaylist": "我的频道/我的播放列表/",
+          "yearMonth": "2025/03/",
+          "artistAlbum": "艺术家名称/专辑名称/"
+        }
+      },
+      "outputFormat": {
+        "label": "目录格式："
+      }
+    },
+    "filename": {
+      "legend": "文件名格式",
+      "legendLabel": "选择下载文件的命名格式。",
+      "reversePlaylistNumbering": {
+        "label": "反转播放列表编号：",
+        "hint": "从末尾而非开头为播放列表项目编号。"
+      },
+      "formatPreset": {
+        "label": "文件名预设：",
+        "exampleLabel": "示例输出：",
+        "options": {
+          "titleQuality": "标题 + 质量",
+          "titleOnly": "仅标题",
+          "titleQualityPlaylist": "播放列表 + 标题 + 质量",
+          "custom": "自定义"
+        },
+        "examples": {
+          "video": {
+            "titleQuality": "我的视频-(1080p30).mp4",
+            "titleOnly": "我的视频.mp4",
+            "titleQualityPlaylist": "03-我的视频-(1080p30).mkv"
+          },
+          "audio": {
+            "titleQuality": "我的音频-(320k).mp3",
+            "titleOnly": "我的音频.mp3",
+            "titleQualityPlaylist": "03-我的音频-(320k).mp3"
+          }
+        },
+        "restrictFilenames": {
+          "label": "限制文件名：",
+          "hint": "将空格替换为下划线，并移除文件名中的“&”等特殊字符。"
+        }
+      },
+      "outputFormat": {
+        "label": "文件名格式："
+      }
+    },
+    "toasts": {
+      "saved": "下载位置已保存！",
+      "error": "无法保存下载位置。"
+    }
+  },
+  "inputFilters": {
+    "title": "输入筛选条件",
+    "filesize": {
+      "legend": "文件大小",
+      "hint": "仅保留大于或小于所选大小的项目。"
+    },
+    "dates": {
+      "legend": "上传日期",
+      "hint": "仅保留在指定日期当天、之前或之后上传的项目。"
+    },
+    "advanced": {
+      "legend": "高级筛选",
+      "hint": "供高级用户使用的原始 yt-dlp 筛选表达式。"
+    },
+    "fields": {
+      "minSize": {
+        "label": "最小文件大小："
+      },
+      "maxSize": {
+        "label": "最大文件大小："
+      },
+      "size": {
+        "valuePlaceholder": "50",
+        "unitPlaceholder": "单位"
+      },
+      "date": {
+        "modeLabel": "匹配规则",
+        "clearMode": "关闭",
+        "hint": "先选择日期规则，再选择日期。",
+        "mode": {
+          "exact": "指定日期",
+          "before": "指定日期或之前",
+          "after": "指定日期或之后"
+        },
+        "activeLabel": {
+          "exact": "在该日期上传的视频",
+          "before": "在该日期或之前上传的视频",
+          "after": "在该日期或之后上传的视频"
+        },
+        "presetsLabel": "快捷选项",
+        "presets": {
+          "today": "今天",
+          "yesterday": "昨天",
+          "last7Days": "最近 7 天",
+          "last30Days": "最近 30 天"
+        }
+      },
+      "matchFilters": {
+        "label": "匹配筛选：",
+        "placeholder": "!is_live & view_count >=? 10000",
+        "hint": "示例：!is_live、duration >? 600、like_count >=? 100"
+      },
+      "breakMatchFilters": {
+        "label": "中断匹配筛选：",
+        "placeholder": "duration >? 3600",
+        "hint": "某项不满足此筛选条件时，停止检查当前链接。"
+      }
+    },
+    "playlistSelection": {
+      "title": "选择播放列表项目",
+      "description": "选择要下载的项目：",
+      "selectionSummary": "已选择 {count} / {total} 项 | 已选择 {count} / {total} 项",
+      "selectionSummaryAll": "已选择全部项目 | 已选择全部 {count} 项",
+      "advancedButton": "高级",
+      "simpleButton": "重置",
+      "advancedTitle": "高级播放列表选择",
+      "advancedHint": "可选择多个项目、负数序号和多个范围。",
+      "advancedDescription": "当前选择",
+      "advancedEmpty": "尚未配置高级选择。",
+      "addSingle": "添加项目",
+      "addRange": "添加范围",
+      "applyFull": "下载全部项目",
+      "applySelection": "下载所选项目",
+      "useAdvanced": "使用高级选择",
+      "noMatches": "此范围在播放列表中无匹配项。",
+      "row": {
+        "single": "单个",
+        "range": "范围"
+      },
+      "remove": "移除",
+      "fields": {
+        "advancedLabel": "高级：",
+        "index": "项目",
+        "indexPlaceholder": "1 或 -1",
+        "start": "开始",
+        "startPlaceholder": "1",
+        "end": "结束",
+        "endPlaceholder": "10",
+        "input": "项目"
+      },
+      "errors": {
+        "playlistIndex": "请输入非 0 的整数。负数从末尾开始计数。",
+        "playlistRangeBounds": "请设置开始和结束。负数从末尾开始计数。"
+      }
+    },
+    "toasts": {
+      "saved": "输入筛选条件已保存！",
+      "error": "无法保存输入筛选条件。{error}"
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "reset": {
+      "label": "重置",
+      "confirm": "再次点击以重置"
+    },
+    "tabs": {
+      "downloads": "下载",
+      "app": "应用",
+      "network": "网络",
+      "system": "系统",
+      "about": "关于"
+    },
+    "performance": {
+      "legend": "性能",
+      "legendLabel": "配置系统资源的使用量。",
+      "maxConcurrency": {
+        "label": "最大并发任务数："
+      },
+      "splitPlaylistThreshold": {
+        "label": "将播放列表拆分为单独视频：",
+        "options": {
+          "never": "从不拆分",
+          "lessThan": "少于 {number} 个视频"
+        }
+      },
+      "autoLoadSize": {
+        "label": "自动加载视频大小："
+      }
+    },
+    "input": {
+      "legend": "输入",
+      "legendLabel": "选择使用 OVD 开始下载的方式。",
+      "autoFillClipboard": {
+        "label": "自动填入复制的链接：",
+        "hint": "检测复制的链接，一键下载。"
+      },
+      "preferVideoInMixedLinks": {
+        "label": "播放列表链接优先下载单个视频：",
+        "hint": "链接同时包含视频和播放列表时，仅下载视频。"
+      },
+      "globalShortcuts": {
+        "label": "启用快捷键：",
+        "add_hint": "将视频加入队列：",
+        "download_hint": "下载队列：",
+        "instant_hint": "立即添加并下载："
+      },
+      "authentication": {
+        "label": "登录以下载私有视频：",
+        "link": "配置身份验证"
+      }
+    },
+    "output": {
+      "legend": "输出",
+      "legendLabel": "配置下载的文件类型。",
+      "addThumbnail": {
+        "label": "添加封面图片：",
+        "hint": "将缩略图嵌入文件，让媒体播放器显示封面。"
+      },
+      "saveThumbnail": {
+        "label": "保存缩略图文件：",
+        "hint": "在媒体文件旁保存最佳缩略图。"
+      },
+      "addMetadata": {
+        "label": "添加标题和艺术家信息：",
+        "hint": "将标题、上传者/艺术家、简介等元数据写入文件。"
+      },
+      "preciseCuts": {
+        "label": "精确剪切：",
+        "hint": "按精确帧剪切，而非就近关键帧。速度极慢。\n仅在普通剪切出错、画面损坏或有黑屏/缺失片段时启用。"
+      },
+      "partialDownload": {
+        "legend": "部分下载",
+        "hint": "设置时间戳或章节，仅下载部分内容。",
+        "use": "选择方式",
+        "useTimes": "时间戳",
+        "useChapter": "章节",
+        "chapter": "章节",
+        "startAt": "开始于",
+        "stopAt": "结束于",
+        "invalidHint": "无效时间戳将被忽略。",
+        "allChapters": "全部章节",
+        "errors": {
+          "invalid": "请输入有效时间。",
+          "beforeStart": "结束时间必须晚于开始时间。",
+          "exceedsDuration": "时间戳不能超过视频时长。"
+        }
+      },
+      "location": {
+        "label": "下载位置和文件名：",
+        "link": "配置下载位置"
+      },
+      "subtitles": {
+        "label": "添加字幕：",
+        "link": "配置字幕"
+      },
+      "keepOriginalStreams": {
+        "label": "保留原始流",
+        "hint": "除非所选后处理需要，否则不更换封装格式或重新编码。"
+      },
+      "postprocess": {
+        "label": "视频后处理：",
+        "hint": "后处理在下载完成后执行。",
+        "reencodeWarning": "此选项会重新编码，开销大、耗时长。",
+        "keepOriginalStreamsConflict": "此选项需要重新编码。请停用“保留原始流”后再使用。",
+        "mp42RequiresMp4": "此选项需要 mp4 输出。",
+        "options": {
+          "none": "无",
+          "fps30": "重新编码为 30 fps",
+          "mp42": "将 mp4 brand 设为 mp42",
+          "custom": "自定义"
+        }
+      },
+      "postprocessMode": {
+        "label": "自定义后处理模式：",
+        "hint": "选择自定义 ffmpeg 参数在重新封装还是重新编码期间执行。",
+        "options": {
+          "remux": "重新封装期间执行",
+          "reencode": "重新编码期间执行"
+        }
+      },
+      "postprocessArgs": {
+        "label": "高级 ffmpeg 参数：",
+        "hint": "仅限高级用户。参数以空格分隔；引号内的值会保留。"
+      },
+      "tabs": {
+        "audio": {
+          "screenreader": "音频设置",
+          "label": "音频",
+          "format": {
+            "label": "音频格式：",
+            "hint": "选择首选音频格式。",
+            "options": {
+              "mp3": "MP3（推荐）",
+              "m4a": "M4A",
+              "ogg": "OGG",
+              "aac": "AAC",
+              "opus": "Opus",
+              "wav": "WAV",
+              "flac": "FLAC"
+            }
+          },
+          "postprocess": {
+            "label": "音频后处理：",
+            "options": {
+              "none": "无",
+              "custom": "自定义"
+            }
+          }
+        },
+        "video": {
+          "screenreader": "视频设置",
+          "label": "视频",
+          "container": {
+            "label": "视频格式：",
+            "hint": "选择首选视频封装格式。",
+            "options": {
+              "mp4": "MP4",
+              "mkv": "MKV"
+            }
+          }
+        }
+      }
+    },
+    "appearance": {
+      "legend": "外观",
+      "legendLabel": "配置应用的外观和使用体验。",
+      "theme": {
+        "label": "主题：",
+        "options": {
+          "system": "跟随系统（{theme}）",
+          "light": "浅色",
+          "dark": "深色"
+        }
+      },
+      "language": {
+        "label": "语言：",
+        "options": {
+          "system": "跟随系统（{language}）"
+        }
+      },
+      "expandedOptions": {
+        "label": "附加选择器：",
+        "hint": "选择下载前显示的额外选择器。",
+        "options": {
+          "none": "无",
+          "encodings": "编码",
+          "tracks": "轨道"
+        }
+      }
+    },
+    "network": {
+      "legend": "网络",
+      "legendLabel": "配置应用连接互联网的方式。",
+      "enableProxy": {
+        "label": "通过代理连接："
+      },
+      "proxy": {
+        "label": "代理配置："
+      },
+      "impersonate": {
+        "label": "身份伪装：",
+        "hint": "伪装成特定操作系统或浏览器，防止指纹识别。",
+        "options": {
+          "none": "不伪装",
+          "any": "随机伪装客户端"
+        }
+      },
+      "extractorArgs": {
+        "label": "提取器参数：",
+        "hint": "自定义 yt-dlp 的提取器参数。每行一个参数。",
+        "placeholder": "youtube:player_js_variant=main",
+        "flagWarning": "只需输入值。应用会自动添加 --extractor-args。"
+      }
+    },
+    "sponsorBlock": {
+      "legend": "SponsorBlock",
+      "legendLabel": "移除或标记视频中的片段。",
+      "removeParts": {
+        "label": "要移除的片段：",
+        "placeholder": "选择要移除的片段（可多选）。"
+      },
+      "markParts": {
+        "label": "要标记的片段：",
+        "placeholder": "选择要标记为章节的片段（可多选）。"
+      },
+      "apiUrl": {
+        "label": "API URL："
+      },
+      "preciseCuts": {
+        "label": "精确剪切：",
+        "hint": "让 SponsorBlock 移除和部分下载按精确帧剪切。速度极慢。\n仅在普通剪切出错、画面损坏或有黑屏/缺失片段时启用。"
+      },
+      "parts": {
+        "sponsor": {
+          "label": "赞助",
+          "description": "创作者或第三方的付费产品/服务推广。"
+        },
+        "selfpromo": {
+          "label": "自我推广 / 无偿推广",
+          "description": "创作者对周边、服务或频道的自我推广（无偿）。"
+        },
+        "interaction": {
+          "label": "互动提醒",
+          "description": "提醒点赞、订阅、关注或与创作者互动。"
+        },
+        "intro": {
+          "label": "片头 / 中场插播",
+          "description": "开头的片头动画、中场插播或非内容停顿。"
+        },
+        "outro": {
+          "label": "片尾 / 结束卡片 / 致谢",
+          "description": "片尾的结束卡片、致谢或收尾片段。"
+        },
+        "hook": {
+          "label": "开场预告 / 问候",
+          "description": "开场的旁白预告、问候和道别。"
+        },
+        "music_offtopic": {
+          "label": "非音乐片段",
+          "description": "音乐视频中的谈话或无关内容。"
+        },
+        "preview": {
+          "label": "预告 / 回顾",
+          "description": "后续内容的预告或先前片段的回顾。"
+        },
+        "filler": {
+          "label": "闲聊 / 离题",
+          "description": "与理解主要内容无关的离题、玩笑或填充片段。"
+        },
+        "chapter": {
+          "label": "章节",
+          "description": "标记视频的章节/段落（配合章节动作类型使用）。"
+        }
+      }
+    },
+    "update": {
+      "legend": "更新",
+      "legendLabel": "选择应用的哪些部分自动更新。",
+      "updateBinaries": {
+        "label": "自动更新工具：",
+        "hint": "OVD 使用 yt-dlp、ffmpeg 等工具下载视频。启用后自动保持最新。"
+      },
+      "updateApp": {
+        "label": "自动更新应用：",
+        "hint": "开启后，新版本发布即可获取新功能和修复。"
+      }
+    },
+    "system": {
+      "legend": "系统",
+      "legendLabel": "配置应用与系统的集成方式。",
+      "trayEnabled": {
+        "label": {
+          "mac": "显示菜单栏图标",
+          "generic": "显示系统托盘图标"
+        },
+        "hint": {
+          "mac": "显示菜单栏图标以便快速访问。",
+          "generic": "在系统托盘显示图标以便快速访问。"
+        }
+      },
+      "minimiseToTray": {
+        "label": "关闭时最小化到托盘",
+        "hint": "关闭窗口时隐藏到系统托盘，不退出应用。"
+      },
+      "autoStart": {
+        "label": "登录时启动",
+        "hint": "登录系统时自动启动 Open Video Downloader。"
+      },
+      "autoStartMinimised": {
+        "label": {
+          "mac": "登录时隐藏启动",
+          "windows": "登录时最小化到托盘启动",
+          "generic": "登录时隐藏启动（不推荐）"
+        },
+        "hint": {
+          "mac": "登录时启动应用但不打开窗口。可通过菜单栏或 Dock 图标打开。",
+          "windows": "登录时启动后仅在系统托盘中运行，不打开窗口。",
+          "generic": "登录时启动应用但不打开窗口。"
+        }
+      }
+    },
+    "notifications": {
+      "legend": "通知",
+      "legendLabel": "配置发送通知的时机。",
+      "behavior": {
+        "label": "显示通知：",
+        "options": {
+          "always": "始终",
+          "onBackground": "在后台运行时",
+          "never": "从不"
+        },
+        "hint": "提示：配合快捷键使用时，通知很有用。"
+      },
+      "disabled": {
+        "label": "启用/停用特定通知",
+        "disabledScreenReader": "此选项已停用。",
+        "kinds": {
+          "queueAdded": "已加入队列",
+          "queueDownloading": "队列下载中",
+          "queueFinished": "队列已完成",
+          "videoFinished": "视频已完成",
+          "playlistFinished": "播放列表已完成",
+          "downloadFailed": "下载失败",
+          "videoReady": "视频已就绪",
+          "playlistReady": "播放列表已就绪"
+        }
+      }
+    },
+    "toasts": {
+      "saved": "设置已保存！",
+      "reset": "设置已重置为默认值。"
+    }
+  },
+  "updater": {
+    "available": "有可用更新！",
+    "install": {
+      "title": "安装更新",
+      "subtitle": "这将重启应用。"
+    },
+    "downloading": "正在下载更新…"
+  },
+  "install": {
+    "title": {
+      "installing": "正在安装必需工具…",
+      "failed": "部分必需工具安装失败。",
+      "installed": "必需工具已安装。"
+    },
+    "subtitle": {
+      "installing": "请稍候，马上就好。",
+      "failed": "应用可能无法正常工作，请上报此问题。",
+      "installed": "准备就绪，可以下载了！"
+    }
+  },
+  "components": {
+    "base": {
+      "emptyState": {
+        "title": "队列为空",
+        "subtitle": "添加一些视频开始下载吧。"
+      },
+      "dragState": {
+        "title": "拖放到此处加入队列",
+        "subtitle": "拖入视频链接或包含链接的文件即可加入队列。"
+      },
+      "fileInput": {
+        "select": "选择文件",
+        "placeholder": "选择文件…",
+        "invalid": "文件无效。",
+        "clear": "清除文件",
+        "recents": {
+          "clear": "清除最近使用的文件",
+          "open": "打开最近选择",
+          "empty": "没有最近选择"
+        }
+      },
+      "folderInput": {
+        "select": "选择文件夹",
+        "placeholder": "选择文件夹…",
+        "invalid": "文件夹无效。",
+        "clear": "清除文件夹",
+        "recents": {
+          "clear": "清除最近使用的文件夹",
+          "open": "打开最近选择",
+          "empty": "没有最近选择"
+        }
+      },
+      "secretInput": {
+        "hide": "隐藏",
+        "show": "显示",
+        "clear": "清除{label}"
+      },
+      "toolCard": {
+        "failed": "此工具安装失败。展开查看更多信息。"
+      }
+    }
+  },
+  "errors": {
+    "runner": {
+      "internal": {
+        "shortMessage": "内部错误",
+        "message": "处理此项时发生内部错误。"
+      },
+      "signInRequired": {
+        "shortMessage": "需要登录",
+        "message": "需要登录才能查看此内容。"
+      },
+      "membersOnly": {
+        "shortMessage": "仅限会员",
+        "message": "此视频仅限频道会员观看。"
+      },
+      "geoBlocked": {
+        "shortMessage": "地区限制",
+        "message": "此内容在你所在地区不可用。"
+      },
+      "accessForbidden403": {
+        "shortMessage": "禁止访问",
+        "message": "无权访问此资源（HTTP 403）。"
+      },
+      "notFound404": {
+        "shortMessage": "未找到",
+        "message": "找不到请求的视频或播放列表（HTTP 404）。"
+      },
+      "server5xx": {
+        "shortMessage": "服务器错误",
+        "message": "服务器出现临时问题，请稍后重试。"
+      },
+      "rateLimited429": {
+        "shortMessage": "请求过于频繁",
+        "message": "请求过多，请稍后重试。"
+      },
+      "requestedFormatUnavailable": {
+        "shortMessage": "格式不可用",
+        "message": "所选格式不适用于此视频。"
+      },
+      "unableToExtractInitialData": {
+        "shortMessage": "数据提取失败",
+        "message": "无法提取所需的视频初始数据。"
+      },
+      "unableToExtractIdOrInfo": {
+        "shortMessage": "元数据错误",
+        "message": "无法提取视频或上传者信息。"
+      },
+      "nsigExtractionFailed": {
+        "shortMessage": "签名失败",
+        "message": "无法提取或解码视频签名。"
+      },
+      "embedOnly": {
+        "shortMessage": "仅限嵌入播放",
+        "message": "此视频只能通过嵌入式播放器访问。"
+      },
+      "urlUnsupported": {
+        "shortMessage": "链接无效",
+        "message": "提供的链接不受支持或无法识别。"
+      },
+      "unknownUrlType": {
+        "shortMessage": "未知链接类型",
+        "message": "提供的链接使用了不支持的协议。"
+      },
+      "networkNameResolutionFailed": {
+        "shortMessage": "网络错误",
+        "message": "无法解析主机名。请检查网络连接。"
+      },
+      "unableToConnectToProxy": {
+        "shortMessage": "代理连接失败",
+        "message": "无法连接到代理。请检查代理设置。"
+      },
+      "signInRequiredForBotDetection": {
+        "shortMessage": "需要登录",
+        "message": "请登录以确认你不是机器人。"
+      },
+      "playlistPrivateOrMissing": {
+        "shortMessage": "播放列表不可用",
+        "message": "此播放列表为私密或已不存在。"
+      },
+      "videoNotFoundOrPrivate": {
+        "shortMessage": "视频不可用",
+        "message": "此视频已被删除或设为私密。"
+      },
+      "channelUnavailable": {
+        "shortMessage": "频道不可用",
+        "message": "托管此内容的频道已无法访问。"
+      },
+      "ffmpegNotFound": {
+        "shortMessage": "未找到 ffmpeg",
+        "message": "转码为 mp3 或 mp4 需要 ffmpeg。"
+      },
+      "ffmpegFailed": {
+        "shortMessage": "ffmpeg 出错",
+        "message": "FFmpeg 处理时出错。"
+      },
+      "rejectedByFilter": {
+        "shortMessage": "已被筛选排除",
+        "message": "此项被输入筛选条件排除。"
+      },
+      "cannotAllocateMemory": {
+        "shortMessage": "内存错误",
+        "message": "FFmpeg 处理视频时内存不足。"
+      },
+      "permissionDenied": {
+        "shortMessage": "权限不足",
+        "message": "应用无权访问此文件或文件夹。"
+      },
+      "noWritePermission": {
+        "shortMessage": "无法写入",
+        "message": "目标路径不可写。"
+      },
+      "windowsFileMissing": {
+        "shortMessage": "文件缺失",
+        "message": "找不到引用的文件（WinError 2）。"
+      },
+      "blockedGeneric": {
+        "shortMessage": "视频被屏蔽",
+        "message": "此视频已被屏蔽，无法下载。"
+      },
+      "copyrightClaimed": {
+        "shortMessage": "版权屏蔽",
+        "message": "视频因版权主张而被屏蔽。"
+      },
+      "notPremieredYet": {
+        "shortMessage": "尚未首播",
+        "message": "此视频在首播开始前不可用。"
+      },
+      "livestreamNotStarted": {
+        "shortMessage": "直播未开始",
+        "message": "直播尚未开始，请稍后查看。"
+      },
+      "sslVerifyFailed": {
+        "shortMessage": "SSL 验证失败",
+        "message": "无法验证安全连接。请检查证书或系统日期/时间。"
+      },
+      "sponsorBlockUnreachable": {
+        "shortMessage": "SponsorBlock 无法连接",
+        "message": "无法连接到 SponsorBlock API 获取片段数据。"
+      },
+      "downloadRetryingFragment": {
+        "shortMessage": "正在重试分片",
+        "message": "分片下载失败，将自动重试。"
+      },
+      "unknown": {
+        "shortMessage": "未知错误",
+        "message": "处理此项时发生未知错误。"
+      }
+    }
+  },
+  "about": {
+    "title": "关于",
+    "credit": "由 jely2002 和贡献者们用 ❤ 制作",
+    "poweredBy": "由开源项目驱动：",
+    "viewLicenses": "查看许可证",
+    "version": "版本：{version}",
+    "links": {
+      "github": "GitHub",
+      "wiki": "Wiki",
+      "reportABug": "报告错误"
+    }
+  }
+}
