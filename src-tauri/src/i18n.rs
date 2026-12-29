@@ -223,7 +223,7 @@ fn select_plural_variant(raw: &str, count: i64, locale: &str) -> String {
     .filter(|p| !p.is_empty())
     .collect();
 
-  if locale == "uk" {
+  if locale == "uk" && parts.len() >= 3 {
     let n = count.unsigned_abs();
     let index = if parts.len() == 4 && n == 0 {
       0
