@@ -86,6 +86,20 @@ export const i18n = createI18n<[MessageSchema], Locale, false>({
   legacy: false,
   globalInjection: false,
   fallbackLocale: 'en',
+  pluralRules: {
+    uk: (choice, choicesLength) => {
+      const n = Math.abs(Math.trunc(choice));
+      if (choicesLength === 2) return n === 1 ? 0 : 1;
+      if (choicesLength >= 3) {
+        const lastTwo = n % 100;
+        const lastOne = n % 10;
+        if (lastOne === 1 && lastTwo !== 11) return 0;
+        if (lastOne >= 2 && lastOne <= 4 && (lastTwo < 12 || lastTwo > 14)) return 1;
+        return 2;
+      }
+      return 0;
+    },
+  },
   messages: {
     en,
     es,
