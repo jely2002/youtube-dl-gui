@@ -276,3 +276,37 @@ fn select_plural_variant(raw: &str, count: i64, locale: &str) -> String {
     }
   }
 }
+
+
+#[cfg(test)]
+mod tests {
+  use super::select_plural_variant;
+
+  #[test]
+  fn ukrainian_plural_categories_are_selected_correctly() {
+    let forms = "один | кілька | багато";
+    for n in [1, 21, 101] {
+      assert_eq!(select_plural_variant(forms, n, "uk"), "один");
+    }
+    for n in [2, 3, 4, 22, 34, 104] {
+      assert_eq!(select_plural_variant(forms, n, "uk"), "кілька");
+    }
+    for n in [0, 5, 11, 12, 14, 20, 25, 111] {
+      assert_eq!(select_plural_variant(forms, n, "uk"), "багато");
+    }
+  }
+
+  #[test]
+  fn ukrainian_fourth_form_can_handle_zero() {
+    assert_eq!(select_plural_variant("нуль | один | кілька | багато", 0, "uk"), "нуль");
+    assert_eq!(select_plural_variant("нуль | один | кілька | багато", 1, "uk"), "один");
+    assert_eq!(select_plural_variant("нуль | один | кілька | багато", 3, "uk"), "кілька");
+    assert_eq!(select_plural_variant("нуль | один | кілька | багато", 9, "uk"), "багато");
+  }
+
+  #[test]
+  fn non_ukrainian_plural_selection_remains_unchanged() {
+    assert_eq!(select_plural_variant("one | many", 1, "en"), "one");
+    assert_eq!(select_plural_variant("one | many", 3, "en"), "many");
+  }
+}
