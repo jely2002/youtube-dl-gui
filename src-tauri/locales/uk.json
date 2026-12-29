@@ -1,0 +1,51 @@
+{
+  "tray": {
+    "quit": "Вийти",
+    "showOrHide": "Показати/приховати вікно",
+    "addToQueue": "Додати з буфера обміну",
+    "addAndDownload": "Додати та завантажити з буфера обміну",
+    "downloadQueue": "Черга завантажень",
+    "shortcuts": {
+      "ctrlShiftV": "Ctrl + Shift + V",
+      "ctrlShiftD": "Ctrl + Shift + D",
+      "ctrlShiftEnter": "Ctrl + Shift + Enter",
+      "altShiftV": "Alt + Shift + V",
+      "altShiftD": "Alt + Shift + D",
+      "altShiftEnter": "Alt + Shift + Enter"
+    }
+  },
+  "notifications": {
+    "queueAdded": {
+      "title": "Додано до черги",
+      "body": "{title}"
+    },
+    "queueDownloading": {
+      "title": "Черга завантажень",
+      "body": "Завантаження {n} елемента | Завантаження {n} елементів"
+    },
+    "queueFinished": {
+      "title": "Черга завершена",
+      "body": "Завершено завантаження {n} елемента | Завершено завантаження {n} елементів"
+    },
+    "videoFinished": {
+      "title": "Завантаження завершено",
+      "body": "{title}"
+    },
+    "playlistFinished": {
+      "title": "Плейлист завершено",
+      "body": "{title}"
+    },
+    "videoReady": {
+      "title": "Готово до завантаження",
+      "body": "{title}"
+    },
+    "playlistReady": {
+      "title": "Плейлист готовий до завантаження",
+      "body": "{title} | {title} ({n} елемент) | {title} ({n} елементів)"
+    },
+    "downloadFailed": {
+      "title": "Завантаження не вдалося",
+      "body": "{title}\n{message}"
+    }
+  }
+}
