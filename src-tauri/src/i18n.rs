@@ -86,14 +86,19 @@ impl I18nManager {
   }
 
   pub fn t_with(&self, key: &str, params: Option<&HashMap<String, String>>) -> String {
-    let raw = self.t(key);
+    let locale = self
+      .current_locale
+      .read()
+      .expect("i18n locale lock poisoned")
+      .clone();
+    let raw = self.t_in(&locale, key).unwrap_or_else(|| key.to_string());
 
     let mut s = if raw.contains('|') {
       if let Some(count) = params
         .and_then(|p| p.get("n"))
         .and_then(|v| v.trim().parse::<i64>().ok())
       {
-        select_plural_variant(&raw, count)
+        select_plural_variant(&raw, count, &locale)
       } else {
         raw
       }
@@ -212,7 +217,7 @@ fn resolve_locale_from_sources(
   FALLBACK_LOCALE.to_string()
 }
 
-fn select_plural_variant(raw: &str, count: i64) -> String {
+fn select_plural_variant(raw: &str, count: i64, locale: &str) -> String {
   if !raw.contains('|') {
     return raw.to_string();
   }
@@ -222,6 +227,26 @@ fn select_plural_variant(raw: &str, count: i64) -> String {
     .map(|p| p.trim())
     .filter(|p| !p.is_empty())
     .collect();
+
+  if locale == "uk" && parts.len() >= 3 {
+    let n = count.unsigned_abs();
+    let index = if parts.len() == 4 && n == 0 {
+      0
+    } else {
+      let offset = usize::from(parts.len() == 4);
+      let last_two = n % 100;
+      let last_one = n % 10;
+      let category = if last_one == 1 && last_two != 11 {
+        0
+      } else if (2..=4).contains(&last_one) && !(12..=14).contains(&last_two) {
+        1
+      } else {
+        2
+      };
+      category + offset
+    };
+    return parts.get(index).unwrap_or(&parts[parts.len() - 1]).to_string();
+  }
 
   match parts.len() {
     0 => raw.to_string(),
@@ -254,5 +279,39 @@ fn select_plural_variant(raw: &str, count: i64) -> String {
         parts[parts.len() - 1].to_string()
       }
     }
+  }
+}
+
+
+#[cfg(test)]
+mod tests {
+  use super::select_plural_variant;
+
+  #[test]
+  fn ukrainian_plural_categories_are_selected_correctly() {
+    let forms = "один | кілька | багато";
+    for n in [1, 21, 101] {
+      assert_eq!(select_plural_variant(forms, n, "uk"), "один");
+    }
+    for n in [2, 3, 4, 22, 34, 104] {
+      assert_eq!(select_plural_variant(forms, n, "uk"), "кілька");
+    }
+    for n in [0, 5, 11, 12, 14, 20, 25, 111] {
+      assert_eq!(select_plural_variant(forms, n, "uk"), "багато");
+    }
+  }
+
+  #[test]
+  fn ukrainian_fourth_form_can_handle_zero() {
+    assert_eq!(select_plural_variant("нуль | один | кілька | багато", 0, "uk"), "нуль");
+    assert_eq!(select_plural_variant("нуль | один | кілька | багато", 1, "uk"), "один");
+    assert_eq!(select_plural_variant("нуль | один | кілька | багато", 3, "uk"), "кілька");
+    assert_eq!(select_plural_variant("нуль | один | кілька | багато", 9, "uk"), "багато");
+  }
+
+  #[test]
+  fn non_ukrainian_plural_selection_remains_unchanged() {
+    assert_eq!(select_plural_variant("one | many", 1, "en"), "one");
+    assert_eq!(select_plural_variant("one | many", 3, "en"), "many");
   }
 }

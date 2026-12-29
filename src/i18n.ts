@@ -11,6 +11,7 @@ import trRaw from './locales/tr.json';
 import ptPTRaw from './locales/pt-PT.json';
 import ptBRRaw from './locales/pt-BR.json';
 import zhTWRaw from './locales/zh-TW.json';
+import ukRaw from './locales/uk.json';
 import { detectBrowserLanguageCodes } from './helpers/subtitles/languages.ts';
 
 export const availableLocales = {
@@ -26,6 +27,7 @@ export const availableLocales = {
   'pt-PT': true,
   'pt-BR': true,
   'zh-TW': true,
+  'uk': true,
 } as const;
 
 type MessageSchema = typeof en;
@@ -42,6 +44,7 @@ const tr = trRaw as unknown as MessageSchema;
 const ptPT = ptPTRaw as unknown as MessageSchema;
 const ptBR = ptBRRaw as unknown as MessageSchema;
 const zhTW = zhTWRaw as unknown as MessageSchema;
+const uk = ukRaw as unknown as MessageSchema;
 
 const localeAliases: Record<string, Locale> = {
   'pt': 'pt-PT',
@@ -83,6 +86,20 @@ export const i18n = createI18n<[MessageSchema], Locale, false>({
   legacy: false,
   globalInjection: false,
   fallbackLocale: 'en',
+  pluralRules: {
+    uk: (choice, choicesLength) => {
+      const n = Math.abs(Math.trunc(choice));
+      if (choicesLength === 2) return n === 1 ? 0 : 1;
+      if (choicesLength >= 3) {
+        const lastTwo = n % 100;
+        const lastOne = n % 10;
+        if (lastOne === 1 && lastTwo !== 11) return 0;
+        if (lastOne >= 2 && lastOne <= 4 && (lastTwo < 12 || lastTwo > 14)) return 1;
+        return 2;
+      }
+      return 0;
+    },
+  },
   messages: {
     en,
     es,
@@ -96,5 +113,6 @@ export const i18n = createI18n<[MessageSchema], Locale, false>({
     'pt-PT': ptPT,
     'pt-BR': ptBR,
     'zh-TW': zhTW,
+    uk,
   },
 });
