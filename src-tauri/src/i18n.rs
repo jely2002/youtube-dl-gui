@@ -86,7 +86,12 @@ impl I18nManager {
   }
 
   pub fn t_with(&self, key: &str, params: Option<&HashMap<String, String>>) -> String {
-    let raw = self.t(key);
+    let locale = self
+      .current_locale
+      .read()
+      .expect("i18n locale lock poisoned")
+      .clone();
+    let raw = self.t_in(&locale, key).unwrap_or_else(|| key.to_string());
 
     let mut s = if raw.contains('|') {
       if let Some(count) = params
