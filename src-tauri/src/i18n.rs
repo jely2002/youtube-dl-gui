@@ -93,7 +93,7 @@ impl I18nManager {
         .and_then(|p| p.get("n"))
         .and_then(|v| v.trim().parse::<i64>().ok())
       {
-        select_plural_variant(&raw, count)
+        select_plural_variant(&raw, count, &locale)
       } else {
         raw
       }
@@ -212,7 +212,7 @@ fn resolve_locale_from_sources(
   FALLBACK_LOCALE.to_string()
 }
 
-fn select_plural_variant(raw: &str, count: i64) -> String {
+fn select_plural_variant(raw: &str, count: i64, locale: &str) -> String {
   if !raw.contains('|') {
     return raw.to_string();
   }
@@ -222,6 +222,26 @@ fn select_plural_variant(raw: &str, count: i64) -> String {
     .map(|p| p.trim())
     .filter(|p| !p.is_empty())
     .collect();
+
+  if locale == "uk" {
+    let n = count.unsigned_abs();
+    let index = if parts.len() == 4 && n == 0 {
+      0
+    } else {
+      let offset = usize::from(parts.len() == 4);
+      let last_two = n % 100;
+      let last_one = n % 10;
+      let category = if last_one == 1 && last_two != 11 {
+        0
+      } else if (2..=4).contains(&last_one) && !(12..=14).contains(&last_two) {
+        1
+      } else {
+        2
+      };
+      category + offset
+    };
+    return parts.get(index).unwrap_or(&parts[parts.len() - 1]).to_string();
+  }
 
   match parts.len() {
     0 => raw.to_string(),
